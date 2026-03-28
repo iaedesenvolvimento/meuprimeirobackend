@@ -1,4 +1,5 @@
 const express = require('express');
+const cors = require('cors');
 const conectarBanco = require('./database/db');
 const usuarioRoutes = require('./routes/usuarioRoutes');
 const authRoutes = require('./routes/authRoutes');
@@ -9,6 +10,7 @@ const pedidoRoutes = require('./routes/pedidoRoutes');
 const app = express();
 
 // 1. Configurações Iniciais
+app.use(cors());
 app.use(express.json());
 
 // 2. Middleware de Log (Registra o horário e o método de cada requisição)
